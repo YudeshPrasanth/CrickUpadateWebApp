@@ -1,0 +1,492 @@
+:root {
+	--cricket-blue: #1a3e8c;
+	--cricket-orange: #e67e22;
+	--cricket-light: #f8f9fa;
+	--cricket-dark: #212529;
+	--cricket-green: #2e8b57;
+	--cricket-red: #e74c3c;
+	--cricket-gold: #f1c40f;
+}
+
+body {
+	font-family: "Segoe UI", system-ui, sans-serif;
+	margin: 0;
+	padding: 0;
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: relative;
+	overflow: hidden;
+	background-image: url("../image/auth-login.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.overlay {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.6);
+	z-index: -1;
+}
+
+.cricket-form {
+	width: 100%;
+	max-width: 420px;
+	background: rgba(255, 255, 255, 0.95);
+	border-radius: 15px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+	overflow: hidden;
+	position: relative;
+	z-index: 1;
+	transition: all 0.4s ease;
+	backdrop-filter: blur(5px);
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	align-items: start;
+	justify-content: flex-start;
+}
+
+.cricket-form:hover {
+	transform: translateY(-5px) scale(1.01);
+	box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.form-header {
+	background: linear-gradient(135deg, var(--cricket-blue), #0f2c6b);
+	color: white;
+	padding: 25px;
+	text-align: center;
+	position: relative;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-header h2 {
+	margin: 0;
+	font-weight: 700;
+	font-size: 1.8rem;
+	letter-spacing: 1px;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.form-header::after {
+	content: "";
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 4px;
+	background: linear-gradient(
+		90deg,
+		var(--cricket-orange),
+		var(--cricket-gold)
+	);
+	animation: borderPulse 3s infinite;
+}
+
+@keyframes borderPulse {
+	0% {
+		opacity: 0.7;
+		background-position: 0% 50%;
+	}
+	50% {
+		opacity: 1;
+		background-position: 100% 50%;
+	}
+	100% {
+		opacity: 0.7;
+		background-position: 0% 50%;
+	}
+}
+
+.form-body {
+	padding: 30px;
+}
+
+.form-tabs {
+	display: flex;
+	border-bottom: 1px solid #dee2e6;
+	margin-bottom: 25px;
+}
+
+.form-tab {
+	flex: 1;
+	text-align: center;
+	padding: 12px;
+	cursor: pointer;
+	font-weight: 600;
+	color: #6c757d;
+	transition: all 0.3s;
+	position: relative;
+}
+
+.form-tab.active {
+	color: var(--cricket-blue);
+}
+
+.form-tab.active::after {
+	content: "";
+	position: absolute;
+	bottom: -1px;
+	left: 0;
+	width: 100%;
+	height: 3px;
+	background: linear-gradient(
+		90deg,
+		var(--cricket-orange),
+		var(--cricket-gold)
+	);
+	border-radius: 3px 3px 0 0;
+}
+
+.form-group {
+	margin-bottom: 25px;
+	position: relative;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 600;
+	color: var(--cricket-dark);
+}
+
+.form-control {
+	width: 100%;
+	padding: 14px 15px;
+	border: 1px solid #ced4da;
+	border-radius: 8px;
+	font-size: 1rem;
+	transition: all 0.3s;
+	background-color: rgba(255, 255, 255, 0.8);
+}
+
+.form-control:focus {
+	border-color: var(--cricket-blue);
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(26, 62, 140, 0.1);
+	transform: translateY(-2px);
+	background-color: white;
+}
+
+.input-group {
+	position: relative;
+}
+
+.password-toggle {
+	position: absolute;
+	right: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: none;
+	border: none;
+	color: #6c757d;
+	cursor: pointer;
+	transition: all 0.2s;
+	font-size: 1.1rem;
+}
+
+.password-toggle:hover {
+	color: var(--cricket-blue);
+	transform: translateY(-50%) scale(1.1);
+}
+
+.btn {
+	width: 100%;
+	padding: 14px;
+	border: none;
+	border-radius: 8px;
+	font-weight: 600;
+	font-size: 1.05rem;
+	cursor: pointer;
+	transition: all 0.3s;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
+	position: relative;
+	overflow: hidden;
+}
+
+.btn-primary {
+	background: linear-gradient(to right, var(--cricket-blue), #0f2c6b);
+	color: white;
+	box-shadow: 0 4px 15px rgba(26, 62, 140, 0.3);
+}
+
+.btn-primary:hover {
+	background: linear-gradient(to right, #0f2c6b, var(--cricket-blue));
+	transform: translateY(-3px);
+	box-shadow: 0 7px 20px rgba(26, 62, 140, 0.4);
+}
+
+.btn-primary:active {
+	transform: translateY(1px);
+}
+
+.btn-secondary {
+	background: linear-gradient(to right, var(--cricket-orange), #d35400);
+	color: white;
+	box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+}
+
+.btn-secondary:hover {
+	background: linear-gradient(to right, #d35400, var(--cricket-orange));
+	transform: translateY(-3px);
+	box-shadow: 0 7px 20px rgba(230, 126, 34, 0.4);
+}
+
+.form-footer {
+	text-align: center;
+	margin-top: 25px;
+	font-size: 0.95rem;
+	color: #6c757d;
+}
+
+.form-footer a {
+	color: var(--cricket-blue);
+	text-decoration: none;
+	font-weight: 600;
+	transition: all 0.2s;
+	position: relative;
+}
+
+.form-footer a:hover {
+	color: var(--cricket-orange);
+}
+
+.form-footer a::after {
+	content: "";
+	position: absolute;
+	bottom: -2px;
+	left: 0;
+	width: 0;
+	height: 2px;
+	background: var(--cricket-orange);
+	transition: width 0.3s;
+}
+
+.form-footer a:hover::after {
+	width: 100%;
+}
+
+.divider {
+	display: flex;
+	align-items: center;
+	margin: 25px 0;
+	color: #6c757d;
+	font-weight: 500;
+}
+
+.divider::before,
+.divider::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background: linear-gradient(to right, transparent, #dee2e6, transparent);
+}
+
+.divider span {
+	padding: 0 15px;
+}
+
+.hidden {
+	display: none;
+}
+
+/* Cricket bat animation */
+.cricket-bat {
+	position: absolute;
+	right: -30px;
+	bottom: -30px;
+	font-size: 120px;
+	color: rgba(255, 255, 255, 0.15);
+	transform: rotate(-30deg);
+	z-index: 0;
+	animation: batSwing 15s infinite;
+	filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes batSwing {
+	0%,
+	100% {
+		transform: rotate(-30deg);
+	}
+	50% {
+		transform: rotate(-10deg);
+	}
+}
+
+/* Pulse animation for form */
+@keyframes pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(26, 62, 140, 0.4);
+	}
+	70% {
+		box-shadow: 0 0 0 15px rgba(26, 62, 140, 0);
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba(26, 62, 140, 0);
+	}
+}
+
+.pulse {
+	animation: pulse 2s infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+	body {
+		padding: 20px;
+	}
+
+	.cricket-form {
+		max-width: 100%;
+	}
+
+	.floating-ball {
+		display: none;
+	}
+
+	.form-body {
+		padding: 20px;
+	}
+
+	.form-header {
+		padding: 20px;
+	}
+
+	.cricket-bat {
+		font-size: 80px;
+		right: -20px;
+		bottom: -20px;
+	}
+}
+
+/* Ripple effect for buttons */
+.ripple {
+	position: absolute;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.4);
+	transform: scale(0);
+	animation: ripple 0.6s linear;
+	pointer-events: none;
+}
+
+@keyframes ripple {
+	to {
+		transform: scale(4);
+		opacity: 0;
+	}
+}
+
+/* Strength meter for password */
+.strength-meter {
+	height: 5px;
+	background: #eee;
+	margin-top: 8px;
+	border-radius: 3px;
+	overflow: hidden;
+	position: relative;
+}
+
+.strength-meter::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 100%;
+	width: 0;
+	background: var(--cricket-red);
+	transition: width 0.3s, background 0.3s;
+}
+
+.strength-meter[data-strength="1"]::after {
+	width: 25%;
+	background: var(--cricket-red);
+}
+
+.strength-meter[data-strength="2"]::after {
+	width: 50%;
+	background: #f39c12;
+}
+
+.strength-meter[data-strength="3"]::after {
+	width: 75%;
+	background: var(--cricket-gold);
+}
+
+.strength-meter[data-strength="4"]::after {
+	width: 100%;
+	background: var(--cricket-green);
+}
+
+/* ------model------- */
+
+.cricket-themed-modal .modal-title {
+	font-weight: 700;
+	font-size: 1.6rem;
+	letter-spacing: 1px;
+	text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+	text-align: center;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.modal-header {
+	background: linear-gradient(to top, #020235f7 10%, #103289f8 80%);
+	color: white;
+	padding: 25px;
+	text-align: center;
+	position: relative;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	border-bottom: 2px solid orange;
+}
+
+.cricket-themed-modal .modal-body {
+	padding: 2.5rem 2rem;
+	font-size: 1.3rem;
+	letter-spacing: 0.55px;
+	background: url("../image/model-bg.jpg") center center / cover no-repeat;
+	font-weight: 500;
+	color: #fdfdfd;
+	text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+	height: 200px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+	box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.cricket-themed-modal .modal-footer {
+	background: linear-gradient(to bottom, #020235f7 10%, #103289f8 80%);
+	color: white;
+	padding: 25px;
+	text-align: center;
+	position: relative;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	border-top: 2px solid orange;
+	text-align: center;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.cricket-themed-modal .btn-close {
+	filter: invert(1);
+}
+
+.cricket-themed-modal .btn-light {
+	font-weight: bold;
+	border: 1px solid rgb(95, 94, 94) !important;
+	box-shadow: 0 2px 8px rgba(241, 196, 15, 0.4);
+}
+
+.cricket-themed-modal .btn-light:hover {
+	background-color: #f9df5d;
+	box-shadow: 0 4px 12px rgba(241, 196, 15, 0.6);
+}

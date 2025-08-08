@@ -1,0 +1,96 @@
+:root {
+	--primary-color: #0a3d62;
+	--accent-color: #ff6b35;
+	--bg-light: #f1f2f6;
+	--text-dark: #2f3542;
+	--success: #2ed573;
+	--danger: #ff4757;
+}
+
+body {
+	background: var(--bg-light);
+	font-family: "Segoe UI", sans-serif;
+}
+
+.navbar {
+	background-color: var(--primary-color) !important;
+}
+
+.navbar-brand {
+	font-weight: 700;
+	font-size: 1.3rem;
+}
+
+.logout-btn {
+	background: none;
+	border: none;
+	color: #fff;
+}
+
+.logout-btn:hover {
+	color: var(--accent-color);
+}
+
+.card {
+	border-radius: 12px;
+	border: none;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+	transition: transform 0.2s ease;
+}
+
+.card:hover {
+	transform: translateY(-5px);
+}
+
+.card-header {
+	background-color: var(--primary-color);
+	color: #fff;
+	font-weight: 600;
+	border-radius: 12px 12px 0 0 !important;
+}
+
+.live-badge {
+	animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.6;
+	}
+}
+
+.player-img {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 2px solid var(--primary-color);
+}
+
+.progress {
+	height: 6px;
+	border-radius: 10px;
+}
+
+.progress-bar {
+	transition: width 0.5s ease;
+}
+
+.section-title {
+	font-size: 1.2rem;
+	font-weight: 600;
+	color: var(--primary-color);
+}
+
+.btn-accent {
+	background-color: var(--accent-color);
+	color: #fff;
+}
+
+.btn-accent:hover {
+	background-color: #e55b26;
+}
