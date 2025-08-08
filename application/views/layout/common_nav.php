@@ -17,7 +17,7 @@
                     <div class="collapse show" id="matchesCollapse">
                         <div class="sidebar-dropdown">
                             <a class="dropdown-item" href="<?= base_url('matches/live_scores') ?>"><i class="fas fa-bolt"></i> Live Matches</a>
-                            <a class="dropdown-item" href="<?= base_url('matches/upcoming') ?>"><i class="fas fa-calendar-alt"></i> Upcoming</a>
+                            <a class="dropdown-item" href="<?= base_url('matches/upcoming') ?>"><i class="fas fa-calendar-alt"></i> Upcoming Matches</a>
                             <hr />
                             <a class="dropdown-item" href="<?= base_url('matches/tournaments') ?>"><i class="fas fa-flag"></i> Tournaments</a>
                         </div>
